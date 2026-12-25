@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audit Sécurité Windows 11 (RGPD / ANSSI) & Factur-X PME</title>
+<meta name="description" content="Évaluez en 10 points la sécurité de vos postes Windows 11 (chiffrement SSD et clé USB, sauvegarde 3-2-1, MFA) et votre préparation Factur-X / FEC.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://mronedev.github.io/atelier-it-pme/conformite-rgpd-facturx.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Audit Sécurité Windows 11 (RGPD / ANSSI) & Factur-X PME">
+<meta property="og:description" content="Évaluez en 10 points la sécurité de vos postes Windows 11 (chiffrement SSD et clé USB, sauvegarde 3-2-1, MFA) et votre préparation Factur-X / FEC.">
+<meta property="og:url" content="https://mronedev.github.io/atelier-it-pme/conformite-rgpd-facturx.html">
+<link rel="stylesheet" href="/atelier-it-pme/assets/atelier.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Auto-Évaluation Sécurité Poste Windows 11 (ANSSI / RGPD) & Factur-X PME", "url": "https://mronedev.github.io/atelier-it-pme/conformite-rgpd-facturx.html", "inLanguage": "fr-FR", "applicationCategory": "BusinessApplication", "operatingSystem": "All"}</script>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in"><a class="brand" href="/atelier-it-pme/"><span class="dot"></span>Atelier IT &amp; Logiciels PME</a><nav class="menu"><a href="/atelier-it-pme/index.html">TCO SaaS vs Perpétuel</a><a href="/atelier-it-pme/generateur-docker-n8n.html">Docker n8n VPS</a><a href="/atelier-it-pme/conformite-rgpd-facturx.html" style="color:#3730A3;text-decoration:underline">Audit RGPD & Factur-X</a><a href="/atelier-it-pme/assistant-boot-virtualisation.html">macOS Boot & VM</a><a href="https://logicielmentor.com/outils/" target="_blank" rel="noopener">8 Calculateurs Matériels ↗</a></nav></div></header>
+<main class="page">
+<section class="hero">
+<span class="badge">HYGIÈNE NUMÉRIQUE ANSSI • RGPD &amp; FACTURATION ÉLECTRONIQUE</span>
+<h1>Auto-Diagnostic Sécurité Windows 11 &amp; Préparation Factur-X</h1>
+<p class="lead">Évaluez en 10 points la protection des postes de travail de votre TPE ou cabinet (chiffrement disque et clés USB, sauvegardes 3-2-1 hors ligne, gestion des accès et conformité Factur-X / FEC). Consultez les guides détaillés sur <a href="https://logicielmentor.com/blog/chiffrer-disque-dur-cle-usb-dossier-windows-11-rgpd/" target="_blank" rel="noopener">le chiffrement disque et clé USB sous Windows 11 (RGPD)</a> et <a href="https://logicielmentor.com/blog/logiciel-comptabilite-pme-auto-entrepreneur-factur-x-france/" target="_blank" rel="noopener">les logiciels de comptabilité PME compatibles Factur-X</a>.</p>
+</section>
+
+<section class="grid-2">
+<div class="panel">
+<h2>1. Cochez les mesures déjà actives</h2>
+<label class="check-row"><input type="checkbox" class="rgpd-chk" checked onchange="scoreRgpd()"><span>Chiffrement intégral du SSD système (BitLocker XTS-AES 256 bits ou VeraCrypt) avec clé de récupération sauvegardée hors du poste.</span></label>
+<label class="check-row"><input type="checkbox" class="rgpd-chk" checked onchange="scoreRgpd()"><span>Chiffrement systématique des clés USB et archives clients partagées (conteneurs VeraCrypt ou archives 7-Zip / NanaZip AES-256).</span></label>
+<label class="check-row"><input type="checkbox" class="rgpd-chk" onchange="scoreRgpd()"><span>Sauvegarde image système selon la règle 3-2-1 incluant une copie immuable ou déconnectée contre les rançongiciels.</span></label>
+<label class="check-row"><input type="checkbox" class="rgpd-chk" checked onchange="scoreRgpd()"><span>Protection temps réel active (Microsoft Defender durci avec protection contre les falsifications ou suite légère vérifiée AV-TEST).</span></label>
+<label class="check-row"><input type="checkbox" class="rgpd-chk" onchange="scoreRgpd()"><span>Gestionnaire de mots de passe chiffré de bout en bout avec authentification multifacteur (MFA / FIDO2) sur tous les comptes critiques.</span></label>
+<label class="check-row"><input type="checkbox" class="rgpd-chk" onchange="scoreRgpd()"><span>Résolution DNS chiffrée (DNS over HTTPS) et tunnel VPN WireGuard lors des déplacements sur réseaux Wi-Fi publics.</span></label>
+<label class="check-row"><input type="checkbox" class="rgpd-chk" onchange="scoreRgpd()"><span>Émission et archivage des factures au format hybride Factur-X (PDF/A-3 + XML EN 16931) prêt pour la réforme française.</span></label>
+<label class="check-row"><input type="checkbox" class="rgpd-chk" onchange="scoreRgpd()"><span>Export conforme du Fichier des Écritures Comptables (FEC) vérifié chaque trimestre sans tableur modifiable.</span></label>
+<label class="check-row"><input type="checkbox" class="rgpd-chk" onchange="scoreRgpd()"><span>Comptes utilisateurs quotidiens séparés du compte Administrateur local sous Windows 11.</span></label>
+<label class="check-row"><input type="checkbox" class="rgpd-chk" onchange="scoreRgpd()"><span>Mise à jour mensuelle vérifiée du système, des pilotes signés WHQL et des navigateurs professionnels.</span></label>
+</div>
+
+<div class="panel">
+<h2 style="margin-top:0">2. Indice de maturité &amp; priorités</h2>
+<div class="result-box">
+<div style="font-size:13px;font-weight:700;color:#047857;text-transform:uppercase">Score de conformité opérationnelle</div>
+<div class="kpi" id="rgpdScore">30 / 100</div>
+<p id="rgpdAdvice" style="font-size:14px;color:#065F46;margin-top:6px"></p>
+</div>
+<h3 style="margin-top:20px">Guides pratiques associés par brique</h3>
+<ul style="padding-left:18px;font-size:14px;line-height:1.85;margin-top:8px">
+<li><a href="https://logicielmentor.com/blog/logiciel-facturation-electronique-gratuit-factur-x/" target="_blank" rel="noopener">Logiciels gratuits de facturation électronique Factur-X</a></li>
+<li><a href="https://logicielmentor.com/acronis-true-image/" target="_blank" rel="noopener">Clonage SSD et sauvegarde anti-ransomware Acronis True Image</a></li>
+<li><a href="https://logicielmentor.com/blog/avis-idrive/" target="_blank" rel="noopener">Sauvegarde cloud chiffrée à clé privée IDrive (5 To / 10 To)</a></li>
+<li><a href="https://logicielmentor.com/blog/comparatif-antivirus-leger-windows-11-defender-av-test/" target="_blank" rel="noopener">Antivirus léger Windows 11 : Microsoft Defender face à AV-TEST</a></li>
+<li><a href="https://logicielmentor.com/blog/meilleurs-gestionnaires-de-mot-de-passe/" target="_blank" rel="noopener">Comparatif des gestionnaires de mots de passe sécurisés</a></li>
+<li><a href="https://logicielmentor.com/blog/compresser-chiffrer-fichiers-volumineux-7zip-nanazip-peazip/" target="_blank" rel="noopener">Chiffrer des archives volumineuses avec 7-Zip, NanaZip et PeaZip</a></li>
+<li><a href="https://logicielmentor.com/outils/generateur-mot-de-passe-securise/" target="_blank" rel="noopener">Testeur d’entropie ANSSI et générateur Web Crypto</a></li>
+<li><a href="https://logicielmentor.com/categorie/securite-vpn/" target="_blank" rel="noopener">Tous les dossiers du pôle Cybersécurité &amp; VPN</a></li>
+</ul>
+</div>
+</section>
+
+<script>
+function scoreRgpd(){
+  var boxes=document.querySelectorAll('.rgpd-chk');
+  var ok=0;
+  boxes.forEach(function(b){if(b.checked)ok++;});
+  var pct=ok*10;
+  document.getElementById('rgpdScore').textContent=pct+' / 100';
+  var msg='';
+  if(pct>=80){
+    msg='Poste bien durci : vérifiez trimestriellement la restauration effective de vos sauvegardes 3-2-1 et votre export FEC.';
+  }else if(pct>=50){
+    msg='Socle intermédiaire : priorisez la sauvegarde hors ligne anti-ransomware, le coffre-fort MFA et la facturation Factur-X.';
+  }else{
+    msg='Risque élevé en cas de perte d’ordinateur portable ou de rançongiciel : activez le chiffrement SSD et la sauvegarde externe dès aujourd’hui.';
+  }
+  document.getElementById('rgpdAdvice').textContent=msg;
+}
+scoreRgpd();
+</script>
+</main>
+<footer>
+<p>Atelier IT &amp; Logiciels PME (Open-Source MIT) • Hébergé sur <a href="https://mronedev.github.io/">MroneDEV GitHub Pages</a> • Bancs d’essai logiciels indépendants : <a href="https://logicielmentor.com/" target="_blank" rel="noopener">LogicielMentor.com</a> &amp; <a href="https://logicielmentor.com/blog/" target="_blank" rel="noopener">Catalogue de Tests Vérifiés</a>.</p>
+</footer>
+</body>
+</html>

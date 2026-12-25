@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clé USB Bootable macOS & Calculateur RAM VM M1-M4 / PC</title>
+<meta name="description" content="Générez la commande Terminal createinstallmedia pour macOS et calculez la mémoire RAM et les vCPU idéaux d’une machine virtuelle Windows 11 sur Mac.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://mronedev.github.io/atelier-it-pme/assistant-boot-virtualisation.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Clé USB Bootable macOS & Calculateur RAM VM M1-M4 / PC">
+<meta property="og:description" content="Générez la commande Terminal createinstallmedia pour macOS et calculez la mémoire RAM et les vCPU idéaux d’une machine virtuelle Windows 11 sur Mac.">
+<meta property="og:url" content="https://mronedev.github.io/atelier-it-pme/assistant-boot-virtualisation.html">
+<link rel="stylesheet" href="/atelier-it-pme/assets/atelier.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Générateur Clé USB Bootable macOS & Dimensionnement Machine Virtuelle M1-M4 / Windows 11", "url": "https://mronedev.github.io/atelier-it-pme/assistant-boot-virtualisation.html", "inLanguage": "fr-FR", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS, Windows"}</script>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in"><a class="brand" href="/atelier-it-pme/"><span class="dot"></span>Atelier IT &amp; Logiciels PME</a><nav class="menu"><a href="/atelier-it-pme/index.html">TCO SaaS vs Perpétuel</a><a href="/atelier-it-pme/generateur-docker-n8n.html">Docker n8n VPS</a><a href="/atelier-it-pme/conformite-rgpd-facturx.html">Audit RGPD & Factur-X</a><a href="/atelier-it-pme/assistant-boot-virtualisation.html" style="color:#3730A3;text-decoration:underline">macOS Boot & VM</a><a href="https://logicielmentor.com/outils/" target="_blank" rel="noopener">8 Calculateurs Matériels ↗</a></nav></div></header>
+<main class="page">
+<section class="hero">
+<span class="badge">DÉPANNAGE MAC &amp; VIRTUALISATION • CREATEINSTALLMEDIA &amp; ARM64</span>
+<h1>Assistant Clé USB Bootable macOS &amp; Allocation RAM Machine Virtuelle</h1>
+<p class="lead">Générez sans erreur la commande Terminal officielle Apple <code>createinstallmedia</code> pour réinstaller un Mac, et calculez la répartition optimale RAM / cœurs CPU pour exécuter Windows 11 sur Mac Apple Silicon (M1 à M4) ou PC. Retrouvez le guide de référence <a href="https://logicielmentor.com/macos-high-sierra/" target="_blank" rel="noopener">macOS High Sierra 10.13.6 (DMG, ISO et clé USB bootable)</a> ainsi que le comparatif <a href="https://logicielmentor.com/blog/installer-executer-windows-11-arm-mac-apple-silicon/" target="_blank" rel="noopener">installer Windows 11 ARM sur Mac Apple Silicon M1 à M4</a>.</p>
+</section>
+
+<section class="grid-2">
+<div class="panel">
+<h2>1. Commande Terminal Clé USB Bootable macOS</h2>
+<div class="field">
+<label for="macVer">Version de macOS téléchargée dans /Applications</label>
+<select id="macVer" onchange="genMacCmd()">
+<option value="highsierra">macOS High Sierra 10.13.6 (Mac Intel 2010 à 2017)</option>
+<option value="sierra">macOS Sierra 10.12.6 (drapeau --applicationpath requis)</option>
+<option value="ventura">macOS Ventura 13</option>
+<option value="sonoma">macOS Sonoma 14</option>
+<option value="sequoia">macOS Sequoia 15</option>
+</select>
+</div>
+<div class="field"><label for="usbName">Nom exact de votre clé USB formatée Mac OS étendu (16 Go min.)</label><input id="usbName" value="MyVolume" oninput="genMacCmd()"></div>
+<pre class="codebox" id="macCmdOut"></pre>
+<button class="btn" onclick="copyMacCmd()">Copier la commande Terminal</button>
+<span id="macCp" style="font-size:13px;color:#047857;margin-left:10px"></span>
+</div>
+
+<div class="panel">
+<h2 style="margin-top:0">2. Dimensionnement Machine Virtuelle (Parallels, Fusion, UTM, Hyper-V)</h2>
+<div class="field">
+<label for="hostRam">Mémoire RAM totale de votre machine hôte (Go)</label>
+<select id="hostRam" onchange="calcVm()">
+<option value="8">8 Go RAM unifiée / DDR4</option>
+<option value="16" selected>16 Go RAM unifiée / DDR5</option>
+<option value="24">24 Go RAM unifiée (Apple M2/M3/M4)</option>
+<option value="32">32 Go RAM</option>
+<option value="64">64 Go RAM Station Pro</option>
+</select>
+</div>
+<div class="field">
+<label for="hostCores">Nombre total de cœurs CPU logiques de l’hôte</label>
+<select id="hostCores" onchange="calcVm()">
+<option value="8" selected>8 cœurs (ex. Apple M1/M2/M3 standard)</option>
+<option value="10">10 cœurs (ex. Apple M4 / M2 Pro)</option>
+<option value="12">12 cœurs</option>
+<option value="16">16 cœurs ou plus</option>
+</select>
+</div>
+<div class="field">
+<label for="vmLoad">Usage principal de la machine virtuelle Windows 11</label>
+<select id="vmLoad" onchange="calcVm()">
+<option value="office">Bureautique, ERP comptable &amp; navigateur</option>
+<option value="dev" selected>Développement, Docker, Visual Studio &amp; CAO 2D</option>
+<option value="heavy">CAO 3D lourde ou traitement multimédia</option>
+</select>
+</div>
+<div class="result-box">
+<div style="font-size:13px;font-weight:700;color:#047857;text-transform:uppercase">Allocation recommandée sans saturation de l’hôte</div>
+<div class="kpi" id="vmAlloc">6 Go RAM • 4 vCPU</div>
+<p id="vmTip" style="font-size:14px;color:#065F46;margin-top:6px"></p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>Dossiers Systèmes, Hyperviseurs &amp; Maintenance</h2>
+<div class="grid-3">
+<div class="ref-card">
+<div><h3>Hyperviseurs Mac &amp; Windows 11</h3><p>Tests complets de Parallels Desktop, VMware Fusion gratuit, UTM, VirtualBox et Hyper-V.</p></div>
+<div><a href="https://logicielmentor.com/parallels-desktop/" target="_blank" rel="noopener">Test Parallels Desktop →</a><br><a href="https://logicielmentor.com/blog/logiciel-machine-virtuelle-gratuit-windows-11-mac/" target="_blank" rel="noopener">Machines virtuelles gratuites PC/Mac →</a><br><a href="https://logicielmentor.com/wine/" target="_blank" rel="noopener">Exécuter des apps Windows via Wine →</a></div>
+</div>
+<div class="ref-card">
+<div><h3>Archives macOS &amp; Migration</h3><p>Téléchargements officiels Apple, certificats expirés d’installation et nettoyage SSD sur Mac.</p></div>
+<div><a href="https://logicielmentor.com/macos-high-sierra/" target="_blank" rel="noopener">Guide macOS High Sierra 10.13.6 →</a><br><a href="https://logicielmentor.com/macos-sierra/" target="_blank" rel="noopener">Guide macOS Sierra 10.12 →</a><br><a href="https://logicielmentor.com/blog/avis-cleanmymac/" target="_blank" rel="noopener">Entretien Mac Intel et M1 à M4 →</a></div>
+</div>
+<div class="ref-card">
+<div><h3>Optimisation Windows 11 &amp; Outils</h3><p>Réglages NVMe, navigateurs légers en RAM et suite de 8 calculateurs matériels gratuits.</p></div>
+<div><a href="https://logicielmentor.com/windows-11/" target="_blank" rel="noopener">Dossier pilier Windows 11 →</a><br><a href="https://logicielmentor.com/blog/navigateur-rapide-faible-consommation-ram-pc-windows-11/" target="_blank" rel="noopener">Navigateurs faibles en RAM →</a><br><a href="https://logicielmentor.com/categorie/systeme-utilitaires/" target="_blank" rel="noopener">Pôle Systèmes &amp; Utilitaires →</a></div>
+</div>
+</div>
+</section>
+
+<script>
+function genMacCmd(){
+  var v=document.getElementById('macVer').value;
+  var vol=(document.getElementById('usbName').value||'MyVolume').replace(/[^A-Za-z0-9_-]/g,'');
+  if(!vol)vol='MyVolume';
+  var cmd='';
+  if(v==='highsierra'){
+    cmd='sudo /Applications/Install\ macOS\ High\ Sierra.app/Contents/Resources/createinstallmedia --volume /Volumes/'+vol;
+  }else if(v==='sierra'){
+    cmd='sudo /Applications/Install\ macOS\ Sierra.app/Contents/Resources/createinstallmedia --volume /Volumes/'+vol+' --applicationpath /Applications/Install\ macOS\ Sierra.app';
+  }else if(v==='ventura'){
+    cmd='sudo /Applications/Install\ macOS\ Ventura.app/Contents/Resources/createinstallmedia --volume /Volumes/'+vol;
+  }else if(v==='sonoma'){
+    cmd='sudo /Applications/Install\ macOS\ Sonoma.app/Contents/Resources/createinstallmedia --volume /Volumes/'+vol;
+  }else{
+    cmd='sudo /Applications/Install\ macOS\ Sequoia.app/Contents/Resources/createinstallmedia --volume /Volumes/'+vol;
+  }
+  document.getElementById('macCmdOut').textContent=cmd;
+}
+function copyMacCmd(){
+  navigator.clipboard.writeText(document.getElementById('macCmdOut').textContent);
+  document.getElementById('macCp').textContent='Commande copiée.';
+  setTimeout(function(){document.getElementById('macCp').textContent='';},2500);
+}
+function calcVm(){
+  var ram=parseInt(document.getElementById('hostRam').value,10)||16;
+  var cores=parseInt(document.getElementById('hostCores').value,10)||8;
+  var load=document.getElementById('vmLoad').value;
+  var vRam=ram===8?4:(load==='office'?Math.min(8,Math.floor(ram*0.38)):(load==='dev'?Math.floor(ram*0.5):Math.floor(ram*0.58)));
+  if(vRam%2!==0)vRam+=1;
+  if(ram===8)vRam=4;
+  var vCpu=Math.max(2,Math.min(cores-2,load==='office'?Math.floor(cores*0.4):Math.floor(cores*0.5)));
+  var disk=load==='office'?64:(load==='dev'?96:128);
+  document.getElementById('vmAlloc').textContent=vRam+' Go RAM • '+vCpu+' vCPU • '+disk+' Go SSD';
+  document.getElementById('vmTip').textContent='Conserve '+(ram-vRam)+' Go de mémoire vive dédiés à l’OS hôte pour éviter le fichier d’échange (swap NVMe).';
+}
+genMacCmd();
+calcVm();
+</script>
+</main>
+<footer>
+<p>Atelier IT &amp; Logiciels PME (Open-Source MIT) • Hébergé sur <a href="https://mronedev.github.io/">MroneDEV GitHub Pages</a> • Bancs d’essai logiciels indépendants : <a href="https://logicielmentor.com/" target="_blank" rel="noopener">LogicielMentor.com</a> &amp; <a href="https://logicielmentor.com/blog/" target="_blank" rel="noopener">Catalogue de Tests Vérifiés</a>.</p>
+</footer>
+</body>
+</html>

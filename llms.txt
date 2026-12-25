@@ -1,0 +1,17 @@
+# Atelier IT & Logiciels PME (Open-Source MIT)
+
+> Suite francophone d’outils interactifs exécutés à 100 % dans le navigateur pour évaluer le coût réel (TCO 36 mois) des licences logicielles, générer une pile Docker Compose n8n + PostgreSQL 16 + Caddy, auditer la conformité Windows 11 (ANSSI / RGPD / Factur-X) et dimensionner ses machines virtuelles macOS / Windows 11.
+
+## Outils en ligne
+- [Simulateur TCO 36 Mois Abonnement SaaS vs Licence Perpétuelle](https://mronedev.github.io/atelier-it-pme/)
+- [Générateur Docker Compose n8n + PostgreSQL 16 + Caddy HTTPS](https://mronedev.github.io/atelier-it-pme/generateur-docker-n8n.html)
+- [Auto-Diagnostic Sécurité Windows 11 (RGPD / ANSSI) & Factur-X](https://mronedev.github.io/atelier-it-pme/conformite-rgpd-facturx.html)
+- [Assistant Clé USB Bootable macOS & Allocation RAM Machine Virtuelle](https://mronedev.github.io/atelier-it-pme/assistant-boot-virtualisation.html)
+
+## Ressources et bancs d’essai logiciels de référence
+- [LogicielMentor : Tests Logiciels Indépendants & Comparatifs](https://logicielmentor.com/)
+- [8 Calculateurs Matériels & Réseau Gratuits](https://logicielmentor.com/outils/)
+- [Héberger n8n sous Docker sur un VPS en France](https://logicielmentor.com/blog/heberger-n8n-docker-vps-france-moins-de-6-euros/)
+- [Comptabilité PME & Auto-Entrepreneur compatible Factur-X](https://logicielmentor.com/blog/logiciel-comptabilite-pme-auto-entrepreneur-factur-x-france/)
+- [Chiffrer Disque Dur et Clé USB sous Windows 11 (RGPD & ANSSI)](https://logicielmentor.com/blog/chiffrer-disque-dur-cle-usb-dossier-windows-11-rgpd/)
+- [macOS High Sierra 10.13.6 : Clé USB Bootable & Dépannage](https://logicielmentor.com/macos-high-sierra/)

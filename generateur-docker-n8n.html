@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Générateur Docker Compose n8n + PostgreSQL + Caddy VPS</title>
+<meta name="description" content="Générez en ligne votre fichier docker-compose.yml sécurisé pour auto-héberger n8n avec PostgreSQL 16 et certificat HTTPS Caddy sur un VPS en France.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://mronedev.github.io/atelier-it-pme/generateur-docker-n8n.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Générateur Docker Compose n8n + PostgreSQL + Caddy VPS">
+<meta property="og:description" content="Générez en ligne votre fichier docker-compose.yml sécurisé pour auto-héberger n8n avec PostgreSQL 16 et certificat HTTPS Caddy sur un VPS en France.">
+<meta property="og:url" content="https://mronedev.github.io/atelier-it-pme/generateur-docker-n8n.html">
+<link rel="stylesheet" href="/atelier-it-pme/assets/atelier.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Générateur Docker Compose n8n + PostgreSQL 16 + Caddy HTTPS", "url": "https://mronedev.github.io/atelier-it-pme/generateur-docker-n8n.html", "inLanguage": "fr-FR", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux"}</script>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in"><a class="brand" href="/atelier-it-pme/"><span class="dot"></span>Atelier IT &amp; Logiciels PME</a><nav class="menu"><a href="/atelier-it-pme/index.html">TCO SaaS vs Perpétuel</a><a href="/atelier-it-pme/generateur-docker-n8n.html" style="color:#3730A3;text-decoration:underline">Docker n8n VPS</a><a href="/atelier-it-pme/conformite-rgpd-facturx.html">Audit RGPD & Factur-X</a><a href="/atelier-it-pme/assistant-boot-virtualisation.html">macOS Boot & VM</a><a href="https://logicielmentor.com/outils/" target="_blank" rel="noopener">8 Calculateurs Matériels ↗</a></nav></div></header>
+<main class="page">
+<section class="hero">
+<span class="badge">AUTO-HÉBERGEMENT SOUVERAIN • DOCKER COMPOSE &amp; TLS CADDY</span>
+<h1>Générateur Docker Compose n8n, PostgreSQL 16 &amp; Caddy</h1>
+<p class="lead">Générez localement une pile <code>docker-compose.yml</code> propre et sécurisée pour héberger vos automatisations n8n en France avec certificat TLS automatique et base PostgreSQL dédiée. Consultez le tutoriel complet <a href="https://logicielmentor.com/blog/heberger-n8n-docker-vps-france-moins-de-6-euros/" target="_blank" rel="noopener">héberger n8n sous Docker sur un VPS en France à moins de 6 €/mois</a>.</p>
+</section>
+
+<section class="grid-2">
+<div class="panel">
+<h2>1. Configuration de votre serveur VPS</h2>
+<div class="field"><label for="dom">Sous-domaine n8n (enregistrement DNS A actif)</label><input id="dom" value="automate.mon-entreprise.fr" oninput="genCompose()"></div>
+<div class="field"><label for="mail">Adresse e-mail Let’s Encrypt (Caddy TLS)</label><input id="mail" value="admin@mon-entreprise.fr" oninput="genCompose()"></div>
+<div class="field">
+<label for="tz">Fuseau horaire d’exécution Cron</label>
+<select id="tz" onchange="genCompose()">
+<option value="Europe/Paris">Europe/Paris (France métropolitaine)</option>
+<option value="Europe/Brussels">Europe/Brussels (Belgique)</option>
+<option value="Europe/Zurich">Europe/Zurich (Suisse)</option>
+<option value="America/Montreal">America/Montreal (Québec)</option>
+</select>
+</div>
+<div class="field">
+<label for="ram">Mémoire RAM disponible sur le VPS</label>
+<select id="ram" onchange="genCompose()">
+<option value="2">2 Go RAM (KVM1 léger : limite Node 1024 Mo)</option>
+<option value="4" selected>4 Go RAM (KVM2 recommandé : limite Node 2048 Mo)</option>
+<option value="8">8 Go RAM ou plus (Production multi-flux : 4096 Mo)</option>
+</select>
+</div>
+<button class="btn" onclick="copyCompose()">Copier le fichier docker-compose.yml</button>
+<span id="cpMsg" style="font-size:13px;color:#047857;margin-left:10px"></span>
+</div>
+
+<div class="panel">
+<h2 style="margin-top:0">2. Fichier <code>docker-compose.yml</code> prêt à déployer</h2>
+<pre class="codebox" id="yamlOut"></pre>
+<p style="font-size:13.5px;color:#475569;margin-top:12px">Créez au préalable un fichier <code>.env</code> contenant deux clés aléatoires de 32 octets pour <code>POSTGRES_PASSWORD</code> et <code>N8N_ENCRYPTION_KEY</code>.</p>
+</div>
+</section>
+
+<section>
+<h2>Guides Infrastructure VPS, Réseau Zero Trust &amp; Accès Distant</h2>
+<div class="grid-3">
+<div class="ref-card">
+<div><h3>Choix du VPS NVMe en France</h3><p>Comparaison des latences, débits NVMe, sauvegardes snapshots et vrais prix de renouvellement KVM.</p></div>
+<div><a href="https://logicielmentor.com/blog/avis-hostinger-hebergement-web-wordpress-vps/" target="_blank" rel="noopener">Test VPS KVM Hostinger →</a><br><a href="https://logicielmentor.com/blog/avis-contabo-vps-cloud-vds-france/" target="_blank" rel="noopener">Test Cloud VPS Contabo France →</a><br><a href="https://logicielmentor.com/outils/calculateur-cout-hebergement-site-web-vps/" target="_blank" rel="noopener">Calculateur Coût VPS →</a></div>
+</div>
+<div class="ref-card">
+<div><h3>Accès SSH Privé &amp; VPN Zero Trust</h3><p>Fermez les ports d’administration publics en reliant vos serveurs via un réseau privé WireGuard chiffré.</p></div>
+<div><a href="https://logicielmentor.com/blog/vpn-entreprise-zero-trust-tailscale-wireguard-nordlayer-pme/" target="_blank" rel="noopener">Tailscale, WireGuard &amp; SASE PME →</a><br><a href="https://logicielmentor.com/blog/avis-perimeter-81/" target="_blank" rel="noopener">Test Harmony SASE / ZTNA →</a></div>
+</div>
+<div class="ref-card">
+<div><h3>Télémaintenance &amp; Pôle Cloud IA</h3><p>Déployez un serveur relais RustDesk auto-hébergé ou explorez les outils web et IA destinés aux équipes techniques.</p></div>
+<div><a href="https://logicielmentor.com/blog/acces-bureau-distance-entreprise-rustdesk-anydesk-splashtop/" target="_blank" rel="noopener">RustDesk vs Splashtop vs AnyDesk →</a><br><a href="https://logicielmentor.com/categorie/web-cloud-ia/" target="_blank" rel="noopener">Pôle Web, Cloud &amp; IA →</a></div>
+</div>
+</div>
+</section>
+
+<script>
+function genCompose(){
+  var d=(document.getElementById('dom').value||'automate.exemple.fr').trim();
+  var m=(document.getElementById('mail').value||'admin@exemple.fr').trim();
+  var tz=document.getElementById('tz').value;
+  var ram=parseInt(document.getElementById('ram').value,10)||4;
+  var heap=ram===2?1024:(ram===4?2048:4096);
+  var y=[
+    "services:",
+    "  caddy:",
+    "    image: caddy:2-alpine",
+    "    restart: unless-stopped",
+    "    ports:",
+    "      - '80:80'",
+    "      - '443:443'",
+    "    command: caddy reverse-proxy --from https://"+d+" --to http://n8n:5678",
+    "    environment:",
+    "      - CADDY_ADMIN=off",
+    "      - ACME_EMAIL="+m,
+    "    volumes:",
+    "      - caddy_data:/data",
+    "",
+    "  postgres:",
+    "    image: postgres:16-alpine",
+    "    restart: unless-stopped",
+    "    environment:",
+    "      - POSTGRES_USER=n8n",
+    "      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}",
+    "      - POSTGRES_DB=n8n",
+    "    volumes:",
+    "      - pg_data:/var/lib/postgresql/data",
+    "",
+    "  n8n:",
+    "    image: docker.n8n.io/n8nio/n8n:latest",
+    "    restart: unless-stopped",
+    "    depends_on:",
+    "      - postgres",
+    "    environment:",
+    "      - DB_TYPE=postgresdb",
+    "      - DB_POSTGRESDB_HOST=postgres",
+    "      - DB_POSTGRESDB_USER=n8n",
+    "      - DB_POSTGRESDB_PASSWORD=${POSTGRES_PASSWORD}",
+    "      - N8N_HOST="+d,
+    "      - N8N_PROTOCOL=https",
+    "      - WEBHOOK_URL=https://"+d+"/",
+    "      - GENERIC_TIMEZONE="+tz,
+    "      - TZ="+tz,
+    "      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY}",
+    "      - NODE_OPTIONS=--max-old-space-size="+heap,
+    "    volumes:",
+    "      - n8n_data:/home/node/.n8n",
+    "",
+    "volumes:",
+    "  caddy_data:",
+    "  pg_data:",
+    "  n8n_data:"
+  ].join("\n");
+  document.getElementById('yamlOut').textContent=y;
+}
+function copyCompose(){
+  navigator.clipboard.writeText(document.getElementById('yamlOut').textContent);
+  document.getElementById('cpMsg').textContent='Copié dans le presse-papiers.';
+  setTimeout(function(){document.getElementById('cpMsg').textContent='';},2500);
+}
+genCompose();
+</script>
+</main>
+<footer>
+<p>Atelier IT &amp; Logiciels PME (Open-Source MIT) • Hébergé sur <a href="https://mronedev.github.io/">MroneDEV GitHub Pages</a> • Bancs d’essai logiciels indépendants : <a href="https://logicielmentor.com/" target="_blank" rel="noopener">LogicielMentor.com</a> &amp; <a href="https://logicielmentor.com/blog/" target="_blank" rel="noopener">Catalogue de Tests Vérifiés</a>.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculateur TCO SaaS vs Licence Perpétuelle | Atelier IT</title>
+<meta name="description" content="Calculez le coût réel sur 36 mois d’un logiciel par abonnement (hausse au renouvellement incluse) face à une licence perpétuelle PDF, PAO ou VPN.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://mronedev.github.io/atelier-it-pme/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Calculateur TCO SaaS vs Licence Perpétuelle | Atelier IT">
+<meta property="og:description" content="Calculez le coût réel sur 36 mois d’un logiciel par abonnement (hausse au renouvellement incluse) face à une licence perpétuelle PDF, PAO ou VPN.">
+<meta property="og:url" content="https://mronedev.github.io/atelier-it-pme/">
+<link rel="stylesheet" href="/atelier-it-pme/assets/atelier.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Simulateur TCO 36 Mois : Abonnement SaaS vs Licence Perpétuelle", "url": "https://mronedev.github.io/atelier-it-pme/", "inLanguage": "fr-FR", "applicationCategory": "BusinessApplication", "operatingSystem": "All"}</script>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in"><a class="brand" href="/atelier-it-pme/"><span class="dot"></span>Atelier IT &amp; Logiciels PME</a><nav class="menu"><a href="/atelier-it-pme/index.html" style="color:#3730A3;text-decoration:underline">TCO SaaS vs Perpétuel</a><a href="/atelier-it-pme/generateur-docker-n8n.html">Docker n8n VPS</a><a href="/atelier-it-pme/conformite-rgpd-facturx.html">Audit RGPD & Factur-X</a><a href="/atelier-it-pme/assistant-boot-virtualisation.html">macOS Boot & VM</a><a href="https://logicielmentor.com/outils/" target="_blank" rel="noopener">8 Calculateurs Matériels ↗</a></nav></div></header>
+<main class="page">
+<section class="hero">
+<span class="badge">SIMULATEUR BUDGÉTAIRE LOGICIEL • COÛT RÉEL SUR 36 MOIS</span>
+<h1>Calculateur TCO : Abonnement SaaS vs Licence Perpétuelle</h1>
+<p class="lead">Estimez le coût réel sur 3 ans d’un logiciel par abonnement (avec hausse de renouvellement et pénalité de résiliation anticipée) face à une licence perpétuelle ou open-source. Retrouvez les relevés tarifaires vérifiés sur <a href="https://logicielmentor.com/" target="_blank" rel="noopener">LogicielMentor</a> et dans le dossier <a href="https://logicielmentor.com/adobe-acrobat-pro-dc/" target="_blank" rel="noopener">prix réel d’Adobe Acrobat Pro sur 3 ans</a>.</p>
+</section>
+
+<section class="grid-2">
+<div class="panel">
+<h2>1. Paramètres de vos licences</h2>
+<div class="field">
+<label for="preset">Pré-remplir avec un profil logiciel courant</label>
+<select id="preset" onchange="applyPreset()">
+<option value="pdf">Éditeur PDF Pro (Abonnement 23,99 €/mois vs Licence à vie 129 €)</option>
+<option value="pao">Suite Création Photo/PAO (26,21 €/mois vs Licence perpétuelle 79 €)</option>
+<option value="video">Montage Vidéo 4K (26,21 €/mois vs Licence fixe 89 €)</option>
+<option value="vpn">VPN Entreprise / Particulier (Promo 3,39 €/mois puis renouvellement 8,29 €)</option>
+</select>
+</div>
+<div class="field"><label for="seats">Nombre de postes équipés</label><input type="number" id="seats" value="3" min="1" max="500" oninput="calcTco()"></div>
+<div class="field"><label for="mYear1">Tarif mensuel Année 1 (€ TTC / poste)</label><input type="number" id="mYear1" value="23.99" step="0.1" min="0" oninput="calcTco()"></div>
+<div class="field"><label for="hike">Hausse au renouvellement Années 2 et 3 (%)</label><input type="number" id="hike" value="12" step="1" min="0" max="200" oninput="calcTco()"></div>
+<div class="field"><label for="perp">Prix d’une licence perpétuelle équivalente (€ TTC / poste)</label><input type="number" id="perp" value="129" step="1" min="0" oninput="calcTco()"></div>
+<div class="field"><label for="maint">Mise à jour majeure optionnelle sur 3 ans (€ / poste)</label><input type="number" id="maint" value="39" step="1" min="0" oninput="calcTco()"></div>
+</div>
+
+<div class="panel">
+<h2 style="margin-top:0">2. Résultat financier cumulé sur 3 ans</h2>
+<div class="result-box">
+<div style="font-size:13px;font-weight:700;color:#047857;text-transform:uppercase">Économie nette avec licence perpétuelle</div>
+<div class="kpi" id="outSave">0 €</div>
+<p id="outNote" style="font-size:14px;color:#065F46;margin-top:6px"></p>
+</div>
+<table class="data-tbl">
+<thead><tr><th>Modèle de licence</th><th>Coût Année 1</th><th>Cumul 36 mois</th></tr></thead>
+<tbody>
+<tr><td>Abonnement récurrent</td><td id="tSub1">-</td><td id="tSub3">-</td></tr>
+<tr><td>Licence perpétuelle + suivi</td><td id="tPerp1">-</td><td id="tPerp3">-</td></tr>
+</tbody>
+</table>
+<p style="font-size:13.5px;color:#475569;margin-top:14px">Attention aux contrats annuels à paiement mensuel : chez certains éditeurs créatifs, une résiliation avant l’échéance entraîne une pénalité égale à 50 % des mensualités restantes.</p>
+</div>
+</section>
+
+<section>
+<h2>Bancs d’essai et comparatifs tarifaires de référence</h2>
+<div class="grid-3">
+<div class="ref-card">
+<div><h3>Édition PDF &amp; OCR sans abonnement</h3><p>Comparatif complet des licences perpétuelles face à Acrobat Pro, Tungsten Power PDF, Foxit et PDFelement.</p></div>
+<div><a href="https://logicielmentor.com/blog/alternatives-tungsten-kofax-power-pdf-foxit-sans-abonnement/" target="_blank" rel="noopener">Alternatives PDF à vie →</a><br><a href="https://logicielmentor.com/blog/avis-wondershare-pdf-element/" target="_blank" rel="noopener">Test PDFelement OCR →</a><br><a href="https://logicielmentor.com/adobe-reader/" target="_blank" rel="noopener">Optimiser Acrobat Reader →</a></div>
+</div>
+<div class="ref-card">
+<div><h3>Création Photo, PAO &amp; Montage 4K</h3><p>Analyse des quotas IA, configurations matérielles 4K et alternatives sans frais récurrents pour studios.</p></div>
+<div><a href="https://logicielmentor.com/adobe-photoshop/" target="_blank" rel="noopener">Test Adobe Photoshop →</a><br><a href="https://logicielmentor.com/adobe-premiere-pro/" target="_blank" rel="noopener">Test Premiere Pro 4K →</a><br><a href="https://logicielmentor.com/adobe-illustrator/" target="_blank" rel="noopener">Test Illustrator →</a><br><a href="https://logicielmentor.com/adobe-indesign/" target="_blank" rel="noopener">Test InDesign PAO →</a></div>
+</div>
+<div class="ref-card">
+<div><h3>Bureautique, VFX &amp; Vrais Prix VPN</h3><p>Vérifiez les tarifs réels après la première période promotionnelle sur les suites bureautiques et VPN.</p></div>
+<div><a href="https://logicielmentor.com/wps-office/" target="_blank" rel="noopener">Avis WPS Office →</a><br><a href="https://logicielmentor.com/adobe-after-effects/" target="_blank" rel="noopener">Configuration After Effects →</a><br><a href="https://logicielmentor.com/blog/avis-nordvpn/" target="_blank" rel="noopener">Vrais tarifs NordVPN France →</a><br><a href="https://logicielmentor.com/categorie/bureautique-productivite/" target="_blank" rel="noopener">Pôle Bureautique →</a></div>
+</div>
+</div>
+</section>
+
+<script>
+function applyPreset(){
+  var p=document.getElementById('preset').value;
+  var map={
+    pdf:[23.99,12,129,39],
+    pao:[26.21,10,79,25],
+    video:[26.21,10,89,29],
+    vpn:[3.39,120,0,0]
+  };
+  var v=map[p]||map.pdf;
+  document.getElementById('mYear1').value=v[0];
+  document.getElementById('hike').value=v[1];
+  document.getElementById('perp').value=v[2];
+  document.getElementById('maint').value=v[3];
+  calcTco();
+}
+function fmt(n){return Math.round(n).toLocaleString('fr-FR')+' €';}
+function calcTco(){
+  var seats=Math.max(1,parseFloat(document.getElementById('seats').value)||1);
+  var m1=Math.max(0,parseFloat(document.getElementById('mYear1').value)||0);
+  var hk=Math.max(0,parseFloat(document.getElementById('hike').value)||0)/100;
+  var perp=Math.max(0,parseFloat(document.getElementById('perp').value)||0);
+  var maint=Math.max(0,parseFloat(document.getElementById('maint').value)||0);
+  var y1=m1*12*seats;
+  var y2=m1*(1+hk)*12*seats;
+  var y3=m1*(1+hk)*(1+hk)*12*seats;
+  var sub3=y1+y2+y3;
+  var p1=perp*seats;
+  var p3=(perp+maint)*seats;
+  document.getElementById('tSub1').textContent=fmt(y1);
+  document.getElementById('tSub3').textContent=fmt(sub3);
+  document.getElementById('tPerp1').textContent=fmt(p1);
+  document.getElementById('tPerp3').textContent=fmt(p3);
+  var diff=sub3-p3;
+  if(perp===0&&m1>0){
+    document.getElementById('outSave').textContent=fmt(sub3)+' sur 3 ans';
+    document.getElementById('outNote').textContent='Attention au saut tarifaire dès la 2e année : le coût annuel passe de '+fmt(y1)+' à '+fmt(y2)+'.';
+  }else if(diff>=0){
+    document.getElementById('outSave').textContent=fmt(diff);
+    document.getElementById('outNote').textContent='Pour '+seats+' poste(s), l’achat perpétuel amortit son coût en '+Math.max(1,Math.round(p1/Math.max(1,(y1/12))))+' mois.';
+  }else{
+    document.getElementById('outSave').textContent=fmt(Math.abs(diff))+' en faveur du SaaS';
+    document.getElementById('outNote').textContent='À ce tarif mensuel, l’abonnement reste plus souple sur 36 mois.';
+  }
+}
+calcTco();
+</script>
+</main>
+<footer>
+<p>Atelier IT &amp; Logiciels PME (Open-Source MIT) • Hébergé sur <a href="https://mronedev.github.io/">MroneDEV GitHub Pages</a> • Bancs d’essai logiciels indépendants : <a href="https://logicielmentor.com/" target="_blank" rel="noopener">LogicielMentor.com</a> &amp; <a href="https://logicielmentor.com/blog/" target="_blank" rel="noopener">Catalogue de Tests Vérifiés</a>.</p>
+</footer>
+</body>
+</html>
